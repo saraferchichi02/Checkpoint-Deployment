@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "triggers": [
+    {
+      "type": "github",
+      "name": "github-trigger"
+    }
+  ],
+  "actions": [
+    {
+      "name": "Build and Deploy to Azure",
+      "actionType": "AzureAppService",
+      "definition": {
+        "publishType": "Code",
+        "endpointAuthenticationType": "ServicePrincipal",
+        "registryType": "Container",
+        "inputs": {
+          "app": "mern-app",
+          "resourceGroup": "mern-resource-group"
+        }
+      }
+    }
+  ]
+}

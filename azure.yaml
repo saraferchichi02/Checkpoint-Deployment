@@ -1,0 +1,13 @@
+web:
+  runtime:
+    name: node
+    version: 18.0.0
+
+build:
+  web: |
+    cd client && npm run build && cd ..
+
+scripts:
+  postBuild:
+    - npm install
+    - cd server && npm install
